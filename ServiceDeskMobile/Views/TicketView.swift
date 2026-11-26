@@ -68,7 +68,7 @@ struct TicketView: View {
         }
     }
     private var prioriteFiltre: some View {
-        Picker("Priorite", selection: $ticketsVewModel.prioriteFiltre) {
+        Picker("Priorité", selection: $ticketsVewModel.prioriteFiltre) {
             Text("Tous").tag(PrioriteTicket?.none)
             ForEach(PrioriteTicket.allCases) { priorite in
                 Text(priorite.libelle).tag(PrioriteTicket?.some(priorite))

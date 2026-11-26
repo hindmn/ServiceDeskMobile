@@ -9,7 +9,6 @@ import SwiftUI
 
 struct ContentView: View {
     let ticketsViewModel: TicketsViewModel
-    let parametresViewModel: ParametreViewModel
     @State private var sectionSelectionne: Onglet = .accueil
     var body: some View {
         TabView(selection: $sectionSelectionne) {
@@ -18,23 +17,22 @@ struct ContentView: View {
                 sectionSelectionnee: $sectionSelectionne
             )
             .tabItem {
-                Label("Accueil", systemImage: "house")
+                Label("settings.home", systemImage: "house")
                     .labelStyle(.iconOnly)
             }
             .tag(Onglet.accueil)
             TicketView(ticketsVewModel: ticketsViewModel)
                 .tabItem {
-                    Label("Tickets", systemImage: "ticket")
+                    Label("settings.ticket", systemImage: "ticket")
                         .labelStyle(.iconOnly)
                         .tag(Onglet.tickets)
                 }
                 .tag(Onglet.tickets)
             ParametreView(
-                ticketsViewModel: ticketsViewModel,
-                parametresViewModel: parametresViewModel
+                ticketsViewModel: ticketsViewModel
             )
             .tabItem {
-                Label("Paramètres", systemImage: "gearshape")
+                Label("settings.title", systemImage: "gearshape")
                     .labelStyle(.iconOnly)
             }
             .tag(Onglet.parametres)
@@ -45,7 +43,6 @@ struct ContentView: View {
 
 #Preview {
     ContentView(
-        ticketsViewModel: TicketsViewModel(),
-        parametresViewModel: ParametreViewModel()
+        ticketsViewModel: TicketsViewModel()
     )
 }

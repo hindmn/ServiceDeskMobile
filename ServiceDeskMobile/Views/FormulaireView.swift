@@ -46,22 +46,22 @@ struct FormulaireView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Demande"){
+                Section("settings.demande"){
                     TextField("Titre", text: $titre)
                     TextEditor(text: $description).frame(minHeight: 70)
                 }
-                Picker("Catégorie", selection: $categorie) {
+                Picker("settings.categorie", selection: $categorie) {
                     ForEach(CategorieTicket.allCases) {
                         categorie in Text(categorie.libelle).tag(categorie)
                     }
                 }
-                Picker("Priorité", selection: $priorite) {
+                Picker("settings.priorite", selection: $priorite) {
                     ForEach(PrioriteTicket.allCases) {
                         priorite in Text(priorite.libelle).tag(priorite)
                     }
                 }
                 if ticket != nil {
-                    Picker("Statut", selection: $statut) {
+                    Picker("settings.statut", selection: $statut) {
                         ForEach(StatutTicket.allCases) {
                             statut in Text(statut.libelle).tag(statut)
                         }
@@ -74,10 +74,10 @@ struct FormulaireView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Annuler") { dismiss() }
+                    Button("buttons.cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Enregistrer") {
+                    Button("button.save") {
                         save(ticketEntree)
                         dismiss()
                     }

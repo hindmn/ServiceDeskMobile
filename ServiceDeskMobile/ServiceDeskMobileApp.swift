@@ -10,16 +10,16 @@ import SwiftUI
 @main
 struct ServiceDeskMobileApp: App {
     @State private var ticketsViewModel = TicketsViewModel()
-    @State private var parametreViewModel = ParametreViewModel()
+    @AppStorage(Cle.modeSombre) private var modeSombre = false
+    @AppStorage(Cle.langue) private var langue: Langue = .francais
+    
     var body: some Scene {
         WindowGroup {
             ContentView(
-                ticketsViewModel: ticketsViewModel,
-                parametresViewModel: parametreViewModel
+                ticketsViewModel: ticketsViewModel
             )
-            .preferredColorScheme(
-                parametreViewModel.modeSombre ? .dark : .light
-            )
+            .preferredColorScheme(modeSombre ? .dark : .light)
+            .environment(\.locale, Locale(identifier: langue.rawValue))
         }
     }
 }

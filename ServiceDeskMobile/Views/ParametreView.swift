@@ -8,40 +8,47 @@ import SwiftUI
 
 struct ParametreView: View {
     let ticketsViewModel: TicketsViewModel
-    @Bindable var parametresViewModel: ParametreViewModel
     @State private var confirmation = false
+    @AppStorage(Cle.modeSombre) private var modeSombre = false
+    @AppStorage(Cle.langue) private var langue: Langue = .francais
 
     var body: some View {
         NavigationStack {
             Form {
-                Section("Affichage") {
-                    Toggle(isOn: $parametresViewModel.modeSombre) {
-                        Label("Mode sombre", systemImage: "moon.fill")
+                Section("settings.appearance") {
+                    Toggle(isOn: $modeSombre) {
+                        Label("settings.darkMode", systemImage: "moon.fill")
                     }.tint(.purple)
                 }
-                Section("Données") {
+                Section("settings.language") {
+                    Picker(selection: $langue){
+                        ForEach(Langue.allCases) {
+                            choix in Text(choix.libelle).tag(choix)
+                        }
+                    } label:{
+                        Label("settings.language", systemImage: "globe")
+                    }
+                }
+                Section("settings.data"){
                     Button(role: .destructive) {
                         confirmation = true
                     } label: {
-                        Label(
-                            "Réinitialiser les données",
-                            systemImage: "arrow.counterclockwise"
-                        )
+                        Label("settings.reset", systemImage: "arrow.counterClockWise")
                     }
                 }
             }
-            .navigationTitle("Paramètres")
+            .navigationTitle("settings.title")
             .confirmationDialog(
-                "Voulez-vous réinitialiser vos données ?",
+                "settings.reset.confirmTitle",
                 isPresented: $confirmation,
                 titleVisibility: .visible
             ) {
-                Button("Réinitialiser", role: .destructive) {
+                Button("settings.reset.button", role: .destructive) {
                     ticketsViewModel.reinitialiser()
                 }
-                Button("Annuler", role: .cancel) {}
+                Button("button.cancel", role: .cancel) {}
             } message: {
-                Text("Tous vos tickets seront supprimés!")
+                Text("settings.reset.confirmMessage")
             }
         }
     }
@@ -49,7 +56,6 @@ struct ParametreView: View {
 
 #Preview {
     ParametreView(
-        ticketsViewModel: TicketsViewModel(),
-        parametresViewModel: ParametreViewModel()
+        ticketsViewModel: TicketsViewModel()
     )
 }
