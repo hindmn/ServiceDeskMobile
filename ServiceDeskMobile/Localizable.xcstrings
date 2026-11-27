@@ -4,12 +4,12 @@
     "%@" : {
 
     },
-    "%@ - Priorité : %@ - Statut : %@" : {
+    "%@ - settings.priorite : %@ - settings.statut : %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "%1$@ - Priorité : %2$@ - Statut : %3$@"
+            "value" : "%1$@ - settings.priorite : %2$@ - settings.statut : %3$@"
           }
         }
       }
@@ -31,15 +31,6 @@
 
     },
     "Accès rapide" : {
-
-    },
-    "Accueil" : {
-
-    },
-    "Ajouter un ticket" : {
-
-    },
-    "Annuler" : {
 
     },
     "Aucun ticket" : {
@@ -73,10 +64,14 @@
       }
     },
     "button.save" : {
-
-    },
-    "buttons.cancel" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        }
+      }
     },
     "Catégorie" : {
       "extractionState" : "manual",
@@ -160,16 +155,6 @@
         }
       }
     },
-    "Modifier le ticket" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Modify this ticket"
-          }
-        }
-      }
-    },
     "Par statut" : {
       "localizations" : {
         "en" : {
@@ -181,6 +166,7 @@
       }
     },
     "Priorité" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -196,6 +182,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Search"
+          }
+        }
+      }
+    },
+    "settings.ajouter" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add"
           }
         }
       }
@@ -216,8 +212,18 @@
         }
       }
     },
-    "settings.categorie" : {
+    "settings.cancel" : {
 
+    },
+    "settings.categorie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Category"
+          }
+        }
+      }
     },
     "settings.darkMode" : {
       "localizations" : {
@@ -238,6 +244,9 @@
           }
         }
       }
+    },
+    "settings.delete" : {
+
     },
     "settings.demande" : {
       "localizations" : {
@@ -265,6 +274,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Language"
+          }
+        }
+      }
+    },
+    "settings.modifier" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modify"
           }
         }
       }
@@ -349,7 +368,14 @@
         }
       }
     },
+    "settings.tous" : {
+
+    },
+    "settings.trier" : {
+
+    },
     "Statut" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -420,6 +446,7 @@
       }
     },
     "Tous" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -440,6 +467,7 @@
       }
     },
     "Trier" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {

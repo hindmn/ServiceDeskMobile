@@ -17,7 +17,7 @@ struct TicketsRowView: View {
             VStack(alignment: .leading, spacing: 4){
                 Text(ticket.titre)
                     .font(.headline)
-                Text("\(ticket.categorie.libelle) - Priorité : \(ticket.priorite.libelle) - Statut : \(ticket.statut.libelle)")
+                Text("\(ticket.categorie.libelle) - settings.priorite : \(ticket.priorite.libelle) - settings.statut : \(ticket.statut.libelle)")
                     .font(.caption)
                     .foregroundStyle(ticket.priorite == .critique ? .red : .secondary)
             }

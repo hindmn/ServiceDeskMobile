@@ -54,22 +54,22 @@ struct TicketView: View {
         .padding(.vertical, 15)
     }
     private var statutFiltre: some View {
-        Picker("Statut", selection: $ticketsVewModel.statutFiltre) {
-            Text("Tous").tag(StatutTicket?.none)
+        Picker("settings.statut", selection: $ticketsVewModel.statutFiltre) {
+            Text("settings.tous").tag(StatutTicket?.none)
             ForEach(StatutTicket.allCases) { statut in
                 Text(statut.libelle).tag(StatutTicket?.some(statut))
             }
         }.pickerStyle(.automatic)
     }
     private var trie: some View {
-        Picker("Trier", selection: $ticketsVewModel.ordreTri) {
+        Picker("settings.trier", selection: $ticketsVewModel.ordreTri) {
             ForEach(OrdreTri.allCases) { ordre in Text(ordre.titre).tag(ordre)
             }
         }
     }
     private var prioriteFiltre: some View {
-        Picker("Priorité", selection: $ticketsVewModel.prioriteFiltre) {
-            Text("Tous").tag(PrioriteTicket?.none)
+        Picker("settings.priorite", selection: $ticketsVewModel.prioriteFiltre) {
+            Text("settings.tous").tag(PrioriteTicket?.none)
             ForEach(PrioriteTicket.allCases) { priorite in
                 Text(priorite.libelle).tag(PrioriteTicket?.some(priorite))
             }

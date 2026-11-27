@@ -69,12 +69,12 @@ struct FormulaireView: View {
                 }
             }
             .navigationTitle(
-                ticket == nil ? "Ajouter un ticket" : "Modifier le ticket"
+                ticket == nil ? "settings.ajouter" : "settings.modifier"
             )
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("buttons.cancel") { dismiss() }
+                    Button("button.cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("button.save") {

@@ -25,7 +25,7 @@ struct AccueilView: View {
                 .padding()
             }
             .background(Color(.systemGroupedBackground))
-            .navigationTitle("Accueil")
+            .navigationTitle("settings.home")
             .sheet(isPresented: $afficherNewTicket) {
                 FormulaireView {
                     ticket in ticketsViewModel.ajouterTicket(ticket)
