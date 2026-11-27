@@ -7,7 +7,7 @@
 import SwiftUI
 
 enum Langue: String, CaseIterable, Identifiable {
-    case francais = "fr"
+    case francais = "fr-CA"
     case anglais = "en"
     
     var id: String {rawValue}
