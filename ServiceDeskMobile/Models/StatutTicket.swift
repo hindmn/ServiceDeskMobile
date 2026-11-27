@@ -6,7 +6,7 @@
 //  420-249-AH — Projet 1
 //
 
-import Foundation
+import SwiftUI
 
 /// Statut d'un ticket.
 enum StatutTicket: String, Codable, CaseIterable, Identifiable {
@@ -18,22 +18,22 @@ enum StatutTicket: String, Codable, CaseIterable, Identifiable {
     var id: String { rawValue }
 
     /// Texte affiché à l'écran.
-    var libelle: String {
+    var libelle: LocalizedStringKey {
         switch self {
-        case .nouveau: return "Nouveau"
-        case .enCours: return "En cours"
-        case .resolu: return "Résolu"
-        case .ferme: return "Fermé"
+        case .nouveau: return "settings.status.nouveau"
+        case .enCours: return "settings.status.enCours"
+        case .resolu: return "settings.status.resolu"
+        case .ferme: return "settings.status.ferme"
         }
     }
 
     /// Texte affiché à l'écran, au pluriel.
-    var libellePluriel: String {
+    var libellePluriel: LocalizedStringKey {
         switch self {
-        case .nouveau: return "Nouveaux"
-        case .enCours: return "En cours"
-        case .resolu: return "Résolus"
-        case .ferme: return "Fermés"
+        case .nouveau: return "settings.status.plural.nouveaux"
+        case .enCours: return "settings.status.plural.enCours"
+        case .resolu: return "settings.status.plural.resolus"
+        case .ferme: return "settings.status.plural.ferme"
         }
     }
 }

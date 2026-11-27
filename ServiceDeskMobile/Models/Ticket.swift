@@ -6,7 +6,7 @@
 //  420-249-AH — Projet 1
 //
 
-import Foundation
+import SwiftUI
 
 /// Demande de support informatique.
 struct Ticket: Identifiable, Codable, Hashable {

@@ -18,18 +18,20 @@ struct InformationTicketView: View {
         if let ticket = ticketsVewModel.ticket(withId: ticketID) {
             information(ticket)
         } else {
-            Text("Aucun ticket").foregroundStyle(.secondary)
+            Text("settings.notFound").foregroundStyle(.secondary)
         }
     }
-    private func affichage(_ titre: String, _ value: String, icone: String)
-        -> some View
-    {
+    private func affichage(
+        _ titre: LocalizedStringKey,
+        icone: String,
+        valeur: Text
+    ) -> some View {
         HStack {
             Label(titre, systemImage: icone)
             Spacer()
-            Text(value).foregroundStyle(.secondary).multilineTextAlignment(
-                .trailing
-            )
+            valeur
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.trailing)
         }
     }
     private func information(_ ticket: Ticket) -> some View {
@@ -37,48 +39,50 @@ struct InformationTicketView: View {
             Section {
                 Text(ticket.titre).font(.title2).bold()
             }
-            Section("Description") {
-                Text(
-                    ticket.description.isEmpty
-                        ? "Aucune description" : ticket.description
-                )
+            Section("settings.description") {
+                if ticket.description.isEmpty {
+                    Text("settings.noDescription")
+                } else {
+                    Text(ticket.description)
+                }
             }
-            Section("Informations supplémentaires") {
+            Section("settings.infoSupp") {
                 affichage(
-                    "Catégorie",
-                    ticket.categorie.libelle,
-                    icone: ticket.categorie.icone
+                    "settings.categorie",
+                    icone: ticket.categorie.icone,
+                    valeur: Text(ticket.categorie.libelle)
                 )
                 affichage(
-                    "Priorité",
-                    ticket.priorite.libelle,
-                    icone: "exclamationmark.triangle"
+                    "settings.priorite",
+                    icone: "exclamationmark.triangle",
+                    valeur: Text(ticket.priorite.libelle)
                 )
                 affichage(
-                    "Statut",
-                    ticket.statut.libelle,
-                    icone: "checkmark.circle.fill"
+                    "settings.statut",
+                    icone: "checkmark.circle.fill",
+                    valeur: Text(ticket.statut.libelle)
                 )
                 affichage(
-                    "Date de création",
-                    ticket.dateCreation.formatted(
-                        date: .long,
-                        time: .shortened
-                    ),
-                    icone: "calendar"
+                    "settings.createdAt",
+                    icone: "calendar",
+                    valeur: Text(
+                        ticket.dateCreation,
+                        format: .dateTime.day().month(.wide).year().hour()
+                            .minute()
+                    )
                 )
                 Button(role: .destructive) {
                     confimSupp = true
                 } label: {
-                    Label("Supprimer", systemImage: "trash")
+                    Label("settings.delete", systemImage: "trash")
                 }
             }
         }
-        .navigationTitle("Information")
+        .navigationTitle("settings.information")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
-                Button("Modifier") {
+                Button("settings.modifier") {
                     confirmation = true
                 }
             }
@@ -88,14 +92,14 @@ struct InformationTicketView: View {
                 ticketModif in ticketsVewModel.modifierTicket(ticketModif)
             }
         }
-        .alert("Supprimer", isPresented: $confimSupp){
-            Button("settings.cancel", role: .cancel){}
-            Button("settings.delete", role: .destructive){
+        .alert("settings.deleteTitle", isPresented: $confimSupp) {
+            Button("settings.cancel", role: .cancel) {}
+            Button("settings.delete", role: .destructive) {
                 ticketsVewModel.supprimer(id: ticketID)
                 dismiss()
             }
-        }message: {
-            Text("Voulez-vous vraiment supprimer ce ticket ?")
+        } message: {
+            Text("settings.deleteMessage")
         }
     }
 }

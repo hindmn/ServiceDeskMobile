@@ -6,7 +6,7 @@
 //  420-249-AH — Projet 1
 //
 
-import Foundation
+import SwiftUI
 
 /// Catégorie d'un ticket de support.
 enum CategorieTicket: String, Codable, CaseIterable, Identifiable {
@@ -20,14 +20,14 @@ enum CategorieTicket: String, Codable, CaseIterable, Identifiable {
     var id: String { rawValue }
 
     /// Texte affiché à l'écran.
-    var libelle: String {
+    var libelle: LocalizedStringKey {
         switch self {
-        case .materiel: return "Matériel"
-        case .logiciel: return "Logiciel"
-        case .reseau: return "Réseau"
-        case .compteUtilisateur: return "Compte utilisateur"
-        case .imprimante: return "Imprimante"
-        case .autre: return "Autre"
+        case .materiel: return "settings.category.materiel"
+        case .logiciel: return "settings.category.logiciel"
+        case .reseau: return "settings.category.reseau"
+        case .compteUtilisateur: return "settings.category.compteUtilisateur"
+        case .imprimante: return "settings.category.imprimante"
+        case .autre: return "settings.category.autre"
         }
     }
 
@@ -42,4 +42,5 @@ enum CategorieTicket: String, Codable, CaseIterable, Identifiable {
         case .autre: return "ellipsis.circle"
         }
     }
+    
 }

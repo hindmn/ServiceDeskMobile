@@ -33,7 +33,7 @@ struct ParametreView: View {
                     Button(role: .destructive) {
                         confirmation = true
                     } label: {
-                        Label("settings.reset", systemImage: "arrow.counterClockWise")
+                        Label("settings.reset", systemImage: "arrow.counterclockwise")
                     }
                 }
             }

@@ -17,9 +17,12 @@ struct TicketsRowView: View {
             VStack(alignment: .leading, spacing: 4){
                 Text(ticket.titre)
                     .font(.headline)
-                Text("\(ticket.categorie.libelle) - settings.priorite : \(ticket.priorite.libelle) - settings.statut : \(ticket.statut.libelle)")
+                Text("settings.row \(Text(ticket.categorie.libelle)) \(Text(ticket.priorite.libelle))")
                     .font(.caption)
                     .foregroundStyle(ticket.priorite == .critique ? .red : .secondary)
+                Text(ticket.statut.libelle)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
             .padding(.vertical, 4)
         }

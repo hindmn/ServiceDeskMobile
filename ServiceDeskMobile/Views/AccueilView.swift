@@ -37,7 +37,7 @@ struct AccueilView: View {
     private var header: some View {
         HStack(spacing: 10) {
             VStack(alignment: .leading, spacing: 6) {
-                Text("Tableau de bord")
+                Text("settings.dashboard")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.white.opacity(0.8))
                 Text("\(ticketsViewModel.nbTotalTickets)")
@@ -46,7 +46,7 @@ struct AccueilView: View {
                     )
                 Text(
                     ticketsViewModel.nbTotalTickets > 1
-                        ? "tickets au total" : "ticket au total"
+                        ? "settings.totalTickets.other" : "settings.totalTickets.one"
                 )
                 .font(.subheadline)
                 .foregroundStyle(.white.opacity(0.85))
@@ -93,7 +93,7 @@ struct AccueilView: View {
                     format: .percent.precision(.fractionLength(0))
                 )
                 .font(.headline.weight(.bold))
-                Text("traités").font(.caption2)
+                Text("settings.handled").font(.caption2)
             }
         }
         .frame(width: 86, height: 86)
@@ -102,7 +102,6 @@ struct AccueilView: View {
 
     private var alerteCritique: some View {
         let nb = ticketsViewModel.nbTicketsCritique
-        let pluriel = nb > 1 ? "s" : ""
         return Button {
             ticketsViewModel.afficherPrioriteCritique()
             sectionSelectionnee = .tickets
@@ -114,10 +113,10 @@ struct AccueilView: View {
                     .padding(10)
                     .background(.red.gradient, in: Circle())
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("\(nb) ticket\(pluriel) critique\(pluriel)")
+                    Text("settings.criticalCount \(nb)")
                         .font(.headline)
                         .foregroundStyle(.secondary)
-                    Text("À traiter en priorité")
+                    Text("settings.criticalSubtitle")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
@@ -135,7 +134,7 @@ struct AccueilView: View {
 
     private var statistiques: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Par statut").font(.title3.bold())
+            Text("settings.byStatus").font(.title3.bold())
 
             LazyVGrid(columns: rows, spacing: 10) {
                 ForEach(StatutTicket.allCases) { statut in
@@ -170,12 +169,12 @@ struct AccueilView: View {
     }
     private var param: some View {
         VStack(alignment: .leading, spacing: 12){
-            Text("Accès rapide").font(.title3.bold())
+            Text("settings.quickAccess").font(.title3.bold())
             HStack(spacing: 14) {
-                tuileAction(titre: "Nouveau ticket", icone: "plus", couleur: .blue){
+                tuileAction(titre: "settings.newTicket", icone: "plus", couleur: .blue){
                     afficherNewTicket = true
                 }
-                tuileAction(titre: "Tous les tickets", icone: "list.bullet", couleur: .blue){
+                tuileAction(titre: "settings.allTickets", icone: "list.bullet", couleur: .blue){
                     sectionSelectionnee = .tickets
                 }
             }
@@ -183,7 +182,7 @@ struct AccueilView: View {
     }
 
     private func tuileAction(
-        titre: String,
+        titre: LocalizedStringKey,
         icone: String,
         couleur: Color,
         action: @escaping () -> Void

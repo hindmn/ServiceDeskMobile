@@ -4,7 +4,7 @@
 //
 //  Created by Hind Manouzi (Étudiant) on 2026-11-26.
 //
-import Foundation
+import SwiftUI
 
 enum Cle{
     static let modeSombre = "modeSombre"

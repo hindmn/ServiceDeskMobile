@@ -9,7 +9,7 @@ import SwiftUI
 struct StatistiqueView: View {
     let nombre: Int
     let total: Int
-    let libelle: String
+    let libelle: LocalizedStringKey
     let icone: String
     let couleur: Color
 
@@ -27,7 +27,7 @@ struct StatistiqueView: View {
                 Text("\(nombre)")
                     .font(.system(.title, design: .rounded, weight: .bold))
             }
-            Text("\(libelle)")
+            Text(libelle)
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(.secondary)
             ProgressView(value: proportion).tint(couleur)
@@ -45,7 +45,7 @@ struct StatistiqueView: View {
     StatistiqueView(
         nombre: 3,
         total: 12,
-        libelle: "Nouveaux",
+        libelle: "settings.status.plural.nouveau",
         icone: "sparkles",
         couleur: .blue
     )

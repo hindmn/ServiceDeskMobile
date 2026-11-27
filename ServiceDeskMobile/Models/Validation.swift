@@ -4,7 +4,7 @@
 //
 //  Created by Hind Manouzi (Étudiant) on 2026-10-17.
 //
-import Foundation
+import SwiftUI
 
 extension Ticket {
     var ticketValide: Bool {

@@ -6,7 +6,7 @@
 //  420-249-AH — Projet 1
 //
 
-import Foundation
+import SwiftUI
 
 /// Données de démonstration : 12 tickets couvrant tous les statuts,
 /// toutes les priorités et toutes les catégories.

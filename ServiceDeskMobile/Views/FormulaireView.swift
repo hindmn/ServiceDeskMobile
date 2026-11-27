@@ -47,7 +47,7 @@ struct FormulaireView: View {
         NavigationStack {
             Form {
                 Section("settings.demande"){
-                    TextField("Titre", text: $titre)
+                    TextField("settings.titre", text: $titre)
                     TextEditor(text: $description).frame(minHeight: 70)
                 }
                 Picker("settings.categorie", selection: $categorie) {

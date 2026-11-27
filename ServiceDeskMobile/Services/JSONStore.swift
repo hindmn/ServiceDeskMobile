@@ -6,7 +6,7 @@
 //  420-249-AH — Projet 1
 //
 
-import Foundation
+import SwiftUI
 
 /// Lecture et écriture d'un fichier JSON dans le dossier Documents de l'application.
 struct JSONStore {

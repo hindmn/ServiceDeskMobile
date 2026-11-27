@@ -16,7 +16,7 @@ struct TicketView: View {
                     prioriteFiltre
                     trie
                 }
-                Section("Les demandes") {
+                Section("settings.ticketsSection") {
                     if ticketsVewModel.afficherTickets.isEmpty {
                         message
                     } else {
@@ -28,8 +28,8 @@ struct TicketView: View {
                     }
                 }
             }
-            .navigationTitle("Tickets")
-            .searchable(text: $ticketsVewModel.recherchee, prompt: "Rechercher")
+            .navigationTitle("settings.ticket")
+            .searchable(text: $ticketsVewModel.recherchee, prompt: "settings.search")
             .navigationDestination(for: UUID.self) {
                 id in
                 InformationTicketView(
@@ -45,7 +45,7 @@ struct TicketView: View {
                 .foregroundStyle(.secondary)
             Text(
                 ticketsVewModel.tickets.isEmpty
-                    ? "Aucun ticket" : "Aucun ticket n'a été trouvé."
+                    ? "settings.empty" : "settings.noResult"
             )
             .foregroundStyle(.secondary)
             .multilineTextAlignment(.center)

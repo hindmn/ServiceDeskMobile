@@ -4,7 +4,7 @@
 //
 //  Created by Hind Manouzi (Étudiant) on 2026-10-16.
 //
-import Foundation
+import SwiftUI
 
 enum Onglet: Hashable {
     case accueil

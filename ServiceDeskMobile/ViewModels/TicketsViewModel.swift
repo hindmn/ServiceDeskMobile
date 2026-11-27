@@ -4,7 +4,7 @@
 //
 //  Created by Hind Manouzi (Étudiant) on 2026-10-16.
 //
-import Foundation
+import SwiftUI
 import Observation
 
 @Observable
@@ -51,7 +51,6 @@ final class TicketsViewModel {
         guard !texte.isEmpty else { return true }
         return ticket.titre.localizedCaseInsensitiveContains(texte)
             || ticket.description.localizedCaseInsensitiveContains(texte)
-            || ticket.categorie.libelle.localizedCaseInsensitiveContains(texte)
     }
     private func filtrer(_ ticket: Ticket) -> Bool {
         let statutFiltre = statutFiltre == nil || ticket.statut == statutFiltre

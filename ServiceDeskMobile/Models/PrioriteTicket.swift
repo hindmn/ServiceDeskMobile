@@ -6,7 +6,7 @@
 //  420-249-AH — Projet 1
 //
 
-import Foundation
+import SwiftUI
 
 /// Priorité d'un ticket, de la moins urgente à la plus urgente.
 enum PrioriteTicket: Int, Codable, CaseIterable, Identifiable, Comparable {
@@ -20,10 +20,10 @@ enum PrioriteTicket: Int, Codable, CaseIterable, Identifiable, Comparable {
     /// Texte affiché à l'écran.
     var libelle: String {
         switch self {
-        case .basse: return "Basse"
-        case .moyenne: return "Moyenne"
-        case .haute: return "Haute"
-        case .critique: return "Critique"
+        case .basse: return "settings.priority.basse"
+        case .moyenne: return "settings.priority.moyenne"
+        case .haute: return "settings.priority.haute"
+        case .critique: return "settings.priority.critique"
         }
     }
 

@@ -11,10 +11,10 @@ enum OrdreTri: String, CaseIterable, Identifiable {
     var id: String{rawValue}
     var titre: String {
         switch self{
-        case .plusRecent: return "Plus récent"
-        case .plusAncien: return "Plus ancien"
-        case .croissant: return "Priorité croissante"
-        case .decroissant: return "Priorité décroissante"
+        case .plusRecent: return "settings.sort.newest"
+        case .plusAncien: return "settings.sort.oldest"
+        case .croissant: return "settings.sort.priorityAsc"
+        case .decroissant: return "settings.sort.priorityDesc"
         }
     }
 }
