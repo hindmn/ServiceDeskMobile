@@ -2,7 +2,14 @@
   "sourceLanguage" : "en",
   "strings" : {
     "%lld" : {
-
+      "localizations" : {
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld"
+          }
+        }
+      }
     },
     "button.cancel" : {
       "localizations" : {
@@ -653,7 +660,6 @@
       }
     },
     "settings.priority.basse" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -670,7 +676,6 @@
       }
     },
     "settings.priority.critique" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -687,7 +692,6 @@
       }
     },
     "settings.priority.haute" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -704,7 +708,6 @@
       }
     },
     "settings.priority.moyenne" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -833,7 +836,6 @@
       }
     },
     "settings.sort.newest" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -850,7 +852,6 @@
       }
     },
     "settings.sort.oldest" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -867,7 +868,6 @@
       }
     },
     "settings.sort.priorityAsc" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -884,7 +884,6 @@
       }
     },
     "settings.sort.priorityDesc" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -981,7 +980,6 @@
       }
     },
     "settings.status.plural.nouveau" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -997,11 +995,7 @@
         }
       }
     },
-    "settings.status.plural.nouveaux" : {
-
-    },
     "settings.status.plural.resolu" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1016,9 +1010,6 @@
           }
         }
       }
-    },
-    "settings.status.plural.resolus" : {
-
     },
     "settings.status.resolu" : {
       "localizations" : {

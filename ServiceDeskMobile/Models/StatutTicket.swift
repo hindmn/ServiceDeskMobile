@@ -30,9 +30,9 @@ enum StatutTicket: String, Codable, CaseIterable, Identifiable {
     /// Texte affiché à l'écran, au pluriel.
     var libellePluriel: LocalizedStringKey {
         switch self {
-        case .nouveau: return "settings.status.plural.nouveaux"
+        case .nouveau: return "settings.status.plural.nouveau"
         case .enCours: return "settings.status.plural.enCours"
-        case .resolu: return "settings.status.plural.resolus"
+        case .resolu: return "settings.status.plural.resolu"
         case .ferme: return "settings.status.plural.ferme"
         }
     }

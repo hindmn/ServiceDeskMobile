@@ -18,7 +18,7 @@ enum PrioriteTicket: Int, Codable, CaseIterable, Identifiable, Comparable {
     var id: Int { rawValue }
 
     /// Texte affiché à l'écran.
-    var libelle: String {
+    var libelle: LocalizedStringKey {
         switch self {
         case .basse: return "settings.priority.basse"
         case .moyenne: return "settings.priority.moyenne"

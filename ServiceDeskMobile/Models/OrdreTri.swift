@@ -9,7 +9,7 @@ import SwiftUI
 enum OrdreTri: String, CaseIterable, Identifiable {
     case plusRecent, plusAncien, croissant, decroissant
     var id: String{rawValue}
-    var titre: String {
+    var titre: LocalizedStringKey {
         switch self{
         case .plusRecent: return "settings.sort.newest"
         case .plusAncien: return "settings.sort.oldest"
