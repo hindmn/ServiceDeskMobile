@@ -66,4 +66,25 @@ final class UtilisateursViewModel{
     private func textNettoyee(_ texte: String) -> String {
         texte.trimmingCharacters(in: .whitespacesAndNewlines)
     }
+    
+    func modifierProfil(id: UUID, prenom: String, nom: String) -> Erreurs? {
+        let prenomNettoye = textNettoyee(prenom)
+        let nomNettoye = textNettoyee(nom)
+        guard !prenomNettoye.isEmpty, !nomNettoye.isEmpty else {return .champsVides}
+        guard let index = utilisateurs.firstIndex(where: {$0.id == id}) else {return nil}
+        utilisateurs[index].prenom = prenomNettoye
+        utilisateurs[index].nom = nomNettoye
+        enregistrer()
+        return nil
+    }
+    
+    func modifierMdp(id: UUID, actual: String, nouveau: String, confirmation: String) -> Erreurs? {
+        guard let index = utilisateurs.firstIndex(where: {$0.id == id}) else {return nil}
+        if [actual, nouveau, confirmation].contains(where: {$0.isEmpty}) {return .champsVides}
+        if utilisateurs[index].motDePasse != actual {return .mdpIncorrect}
+        if nouveau != confirmation {return .mdpDifferents}
+        utilisateurs[index].motDePasse = nouveau
+        enregistrer()
+        return nil
+    }
 }

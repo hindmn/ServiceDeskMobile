@@ -8,11 +8,12 @@ import SwiftUI
 
 enum Erreurs {
     case champsVides
-        case courrielInvalide
-        case mdpDifferents
-        case courrielUtilises
-        case idsInvalides
-    
+    case courrielInvalide
+    case mdpDifferents
+    case courrielUtilises
+    case idsInvalides
+    case mdpIncorrect
+
     var message: LocalizedStringKey {
         switch self {
         case .champsVides:
@@ -25,6 +26,8 @@ enum Erreurs {
             return "settings.error.emailTaken"
         case .idsInvalides:
             return "settings.error.invalidCredentials"
+        case .mdpIncorrect:
+            return "settings.error.wrongCurrentPassword"
         }
     }
 }
