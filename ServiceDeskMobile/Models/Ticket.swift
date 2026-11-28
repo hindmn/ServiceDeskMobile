@@ -18,6 +18,10 @@ struct Ticket: Identifiable, Codable, Hashable {
     var priorite: PrioriteTicket
     var statut: StatutTicket
     let dateCreation: Date
+    var latitude: Double?
+    var longtitude: Double?
+    var batiment: String
+    var local: String
 
     init(
         id: UUID = UUID(),
@@ -27,7 +31,11 @@ struct Ticket: Identifiable, Codable, Hashable {
         categorie: CategorieTicket,
         priorite: PrioriteTicket,
         statut: StatutTicket = .nouveau,
-        dateCreation: Date = Date()
+        dateCreation: Date = Date(),
+        latitude: Double? = nil,
+        longtitude: Double? = nil,
+        batiment: String = "",
+        local: String = ""
     ) {
         self.id = id
         self.proprietaireID = proprietaireID
@@ -37,5 +45,9 @@ struct Ticket: Identifiable, Codable, Hashable {
         self.priorite = priorite
         self.statut = statut
         self.dateCreation = dateCreation
+        self.latitude = latitude
+        self.longtitude = longtitude
+        self.batiment = batiment
+        self.local = local
     }
 }

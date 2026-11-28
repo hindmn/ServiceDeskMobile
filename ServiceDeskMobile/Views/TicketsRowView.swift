@@ -8,27 +8,54 @@ import SwiftUI
 
 struct TicketsRowView: View {
     let ticket: Ticket
+
     var body: some View {
-        HStack(spacing: 12){
-            Image(systemName: ticket.categorie.icone).font(.title2)
+        HStack(alignment: .top, spacing: 14) {
+            Image(systemName: ticket.categorie.icone).font(.title3)
                 .foregroundStyle(.white)
-                .frame(width: 38, height: 38)
-                .background(Color.accentColor.gradient, in: Circle())
-            VStack(alignment: .leading, spacing: 4){
+                .frame(width: 46, height: 46)
+                .background(
+                    Color("PrimaryColor").gradient,
+                    in: RoundedRectangle(cornerRadius: 14)
+                )
+
+            VStack(alignment: .leading, spacing: 6) {
                 Text(ticket.titre)
                     .font(.headline)
-                Text("settings.row \(Text(ticket.categorie.libelle)) \(Text(ticket.priorite.libelle))")
-                    .font(.caption)
-                    .foregroundStyle(ticket.priorite == .critique ? .red : .secondary)
-                Text(ticket.statut.libelle)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+
+                Text(
+                    "settings.row \(Text(ticket.categorie.libelle)) \(Text(ticket.priorite.libelle))"
+                )
+                .font(.subheadline)
+                .foregroundStyle(
+                    ticket.priorite == .critique ? .red : .secondary
+                )
+
+                HStack(spacing: 8) {
+                    PastilleView(
+                        texte: Text(ticket.statut.libelle),
+                        couleur: ticket.statut.couleur
+                    )
+                    if !ticket.emplacement.isEmpty {
+                        Label(
+                            ticket.emplacement,
+                            systemImage: "mappin.and.ellipse"
+                        )
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                    }
+                }
             }
-            .padding(.vertical, 4)
         }
+        .padding(.vertical, 6)
     }
 }
 
 #Preview {
-    TicketsRowView(ticket: DonneesDemo.tickets(proprietaire: UUID())[0])
+    List {
+        TicketsRowView(ticket: DonneesDemo.tickets(proprietaire: UUID())[0])
+        TicketsRowView(ticket: DonneesDemo.tickets(proprietaire: UUID())[2])
+    }
 }
