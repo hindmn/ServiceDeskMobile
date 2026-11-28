@@ -372,6 +372,7 @@
       }
     },
     "settings.dashboard" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -594,6 +595,9 @@
           }
         }
       }
+    },
+    "settings.hello %@" : {
+
     },
     "settings.home" : {
       "localizations" : {

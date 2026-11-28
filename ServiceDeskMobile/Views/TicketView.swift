@@ -45,7 +45,7 @@ struct TicketView: View {
             Image(systemName: "tray").font(.title)
                 .foregroundStyle(.secondary)
             Text(
-                ticketsVewModel.tickets.isEmpty
+                ticketsVewModel.demandeUtilisateur(utilisateurID).isEmpty
                     ? "settings.empty" : "settings.noResult"
             )
             .foregroundStyle(.secondary)
@@ -79,5 +79,5 @@ struct TicketView: View {
 }
 
 #Preview {
-    TicketView(ticketsVewModel: TicketsViewModel())
+    TicketView(ticketsVewModel: TicketsViewModel(), utilisateurID: UUID())
 }

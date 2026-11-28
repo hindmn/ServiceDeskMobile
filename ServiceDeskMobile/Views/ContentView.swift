@@ -8,9 +8,9 @@
 import SwiftUI
 
 struct ContentView: View {
+    let utilisateur: Utilisateur
     let ticketsViewModel: TicketsViewModel
     @State private var sectionSelectionne: Onglet = .accueil
-    let utilisateur: Utilisateur
     
     var body: some View {
         TabView(selection: $sectionSelectionne) {
@@ -46,6 +46,7 @@ struct ContentView: View {
 
 #Preview {
     ContentView(
+        utilisateur: Utilisateur(prenom: "Hind", nom: "Manouzi", courriel: "test@gmail.com", motDePasse: "1234s"),
         ticketsViewModel: TicketsViewModel()
     )
 }

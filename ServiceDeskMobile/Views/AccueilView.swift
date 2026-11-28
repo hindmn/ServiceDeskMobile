@@ -7,10 +7,10 @@
 import SwiftUI
 
 struct AccueilView: View {
+    let utilisateur: Utilisateur
     let ticketsViewModel: TicketsViewModel
     @Binding var sectionSelectionnee: Onglet
     @State private var afficherNewTicket = false
-    let utilisateur: Utilisateur
 
     private let rows = [GridItem(.adaptive(minimum: 140), spacing: 14)]
 
@@ -41,7 +41,7 @@ struct AccueilView: View {
                 Text("settings.hello \(utilisateur.prenom)")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.white.opacity(0.8))
-                Text(ticketsViewModel.nbTotalTickets(de: utilisateur.id))
+                Text("\(ticketsViewModel.nbTotalTickets(de: utilisateur.id))")
                     .font(
                         .system(.largeTitle, design: .rounded, weight: .heavy)
                     )
@@ -90,7 +90,7 @@ struct AccueilView: View {
                 .rotationEffect(.degrees(-90))
             VStack(spacing: 0) {
                 Text(
-                    ticketsViewModel.resolution,
+                    ticketsViewModel.resolution(de: utilisateur.id),
                     format: .percent.precision(.fractionLength(0))
                 )
                 .font(.headline.weight(.bold))
@@ -102,7 +102,7 @@ struct AccueilView: View {
     }
 
     private var alerteCritique: some View {
-        let nb = ticketsViewModel.nbTicketsCritique
+        let nb = ticketsViewModel.nbTicketsCritique(de: utilisateur.id)
         return Button {
             ticketsViewModel.afficherPrioriteCritique()
             sectionSelectionnee = .tickets
@@ -214,6 +214,7 @@ struct AccueilView: View {
 
 #Preview {
     AccueilView(
+        utilisateur: Utilisateur(prenom: "Hind", nom: "Manouzi", courriel: "test@gmail.com", motDePasse: "1234s"),
         ticketsViewModel: TicketsViewModel(),
         sectionSelectionnee: .constant(.accueil)
     )

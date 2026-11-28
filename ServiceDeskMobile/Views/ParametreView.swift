@@ -65,6 +65,6 @@ struct ParametreView: View {
 
 #Preview {
     ParametreView(
-        ticketsViewModel: TicketsViewModel()
+        ticketsViewModel: TicketsViewModel(), utilisateurID: UUID()
     )
 }
