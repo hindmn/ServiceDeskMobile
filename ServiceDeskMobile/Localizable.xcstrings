@@ -290,6 +290,12 @@
             "state" : "translated",
             "value" : "Classification"
           }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Classification"
+          }
         }
       }
     },
@@ -606,7 +612,20 @@
       }
     },
     "settings.hello %@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hello %@"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bonjour %@"
+          }
+        }
+      }
     },
     "settings.home" : {
       "localizations" : {
@@ -636,23 +655,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Détail"
-          }
-        }
-      }
-    },
-    "settings.infoSupp" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Additional information"
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Informations supplémentaires"
           }
         }
       }
@@ -781,40 +783,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Utilisez votre position, ou indiquez un bâtiment et un local."
-          }
-        }
-      }
-    },
-    "settings.location.latitude" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Latitude"
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Latitude"
-          }
-        }
-      }
-    },
-    "settings.location.longitude" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Longitude"
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Longitude"
           }
         }
       }

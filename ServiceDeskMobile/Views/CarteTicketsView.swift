@@ -12,6 +12,7 @@ struct CarteTicketsView: View {
     let utilisateurID: UUID
     @State private var camera: MapCameraPosition = .automatic
     @State private var selection: UUID?
+    @GestureState private var glissement = CGSize.zero
 
     
     private var ticketsSurCarte: [Ticket] {
@@ -23,6 +24,12 @@ struct CarteTicketsView: View {
         return ticketsSurCarte.first { $0.id == selection }
     }
 
+    private var fermerGlissement: some Gesture{
+        DragGesture()
+            .updating($glissement){ value, state, _ in state = value.translation }
+            .onEnded{ value in if value.translation.height > 100 { withAnimation{ selection = nil}}}
+    }
+    
     var body: some View {
         ZStack(alignment: .bottom) {
             Map(position: $camera, selection: $selection) {
@@ -56,12 +63,19 @@ struct CarteTicketsView: View {
             if let ticket = ticketSelectionne {
                 fiche(ticket)
                     .padding()
+                    .offset(y: max(glissement.height, 0))
+                    .gesture(fermerGlissement)
             }
         }
     }
 
     private func fiche(_ ticket: Ticket) -> some View {
         VStack(alignment: .leading, spacing: 10) {
+            Capsule()
+                .fill(.secondary.opacity(0.4))
+                .frame(width: 40, height: 5)
+                .frame(maxWidth: .infinity)
+            
             HStack(alignment: .top) {
                 Text(ticket.titre)
                     .font(.headline)
