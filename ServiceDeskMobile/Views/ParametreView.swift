@@ -11,6 +11,7 @@ struct ParametreView: View {
     @State private var confirmation = false
     @AppStorage(Cle.modeSombre) private var modeSombre = false
     @AppStorage(Cle.langue) private var langue: Langue = .francais
+    @AppStorage(Cle.utilisateurConnecteID) private var userConnecteeID = ""
 
     var body: some View {
         NavigationStack {
@@ -34,6 +35,13 @@ struct ParametreView: View {
                         confirmation = true
                     } label: {
                         Label("settings.reset", systemImage: "arrow.counterclockwise")
+                    }
+                }
+                Section("settings.account"){
+                    Button(role: .destructive){
+                        userConnecteeID = ""
+                    }label: {
+                        Label("settings.logout", systemImage: "rectangle.portrait.and.arrow.right")
                     }
                 }
             }
