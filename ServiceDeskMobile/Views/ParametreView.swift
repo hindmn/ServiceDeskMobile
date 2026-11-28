@@ -12,6 +12,7 @@ struct ParametreView: View {
     @AppStorage(Cle.modeSombre) private var modeSombre = false
     @AppStorage(Cle.langue) private var langue: Langue = .francais
     @AppStorage(Cle.utilisateurConnecteID) private var userConnecteeID = ""
+    let utilisateurID: UUID
 
     var body: some View {
         NavigationStack {
@@ -52,7 +53,7 @@ struct ParametreView: View {
                 titleVisibility: .visible
             ) {
                 Button("settings.reset.button", role: .destructive) {
-                    ticketsViewModel.reinitialiser()
+                    ticketsViewModel.reinitialiser(de: utilisateurID)
                 }
                 Button("button.cancel", role: .cancel) {}
             } message: {

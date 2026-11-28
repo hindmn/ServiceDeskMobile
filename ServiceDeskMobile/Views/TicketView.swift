@@ -8,6 +8,7 @@ import SwiftUI
 
 struct TicketView: View {
     @Bindable var ticketsVewModel: TicketsViewModel
+    let utilisateurID: UUID
     var body: some View {
         NavigationStack {
             List {
@@ -17,10 +18,10 @@ struct TicketView: View {
                     trie
                 }
                 Section("settings.ticketsSection") {
-                    if ticketsVewModel.afficherTickets.isEmpty {
+                    if ticketsVewModel.afficherTickets(de: utilisateurID).isEmpty {
                         message
                     } else {
-                        ForEach(ticketsVewModel.afficherTickets) { ticket in
+                        ForEach(ticketsVewModel.afficherTickets(de: utilisateurID)) { ticket in
                             NavigationLink(value: ticket.id) {
                                 TicketsRowView(ticket: ticket)
                             }

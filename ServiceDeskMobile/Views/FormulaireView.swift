@@ -30,6 +30,7 @@ struct FormulaireView: View {
         var resultat =
             ticket
             ?? Ticket(
+                proprietaireID: UUID(),
                 titre: "",
                 description: "",
                 categorie: .logiciel,

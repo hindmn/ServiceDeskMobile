@@ -106,10 +106,12 @@ struct InformationTicketView: View {
 
 #Preview {
     let ticketViewModel = TicketsViewModel()
+    let userID = UUID()
+    ticketVewModel.reinitialiser(de: userID)
     return NavigationStack {
         InformationTicketView(
             ticketsVewModel: ticketViewModel,
-            ticketID: ticketViewModel.tickets[0].id
+            ticketID: ticketViewModel.tickets(userID)[0].id
         )
     }
 }

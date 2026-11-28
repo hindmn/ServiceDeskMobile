@@ -30,5 +30,5 @@ struct TicketsRowView: View {
 }
 
 #Preview {
-    TicketsRowView(ticket: DonneesDemo.tickets()[0])
+    TicketsRowView(ticket: DonneesDemo.tickets(proprietaire: UUID())[0])
 }

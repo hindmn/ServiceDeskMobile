@@ -19,7 +19,7 @@ struct AccueilView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
                     header
-                    if ticketsViewModel.nbTicketsCritique > 0 { alerteCritique }
+                    if ticketsViewModel.nbTicketsCritique(de: utilisateur.id) > 0 { alerteCritique }
                     statistiques
                     param
                 }
@@ -29,7 +29,7 @@ struct AccueilView: View {
             .navigationTitle("settings.home")
             .sheet(isPresented: $afficherNewTicket) {
                 FormulaireView {
-                    ticket in ticketsViewModel.ajouterTicket(ticket)
+                    ticket in ticketsViewModel.ajouterTicket(ticket, de: utilisateur.id)
                 }
             }
         }
@@ -38,15 +38,15 @@ struct AccueilView: View {
     private var header: some View {
         HStack(spacing: 10) {
             VStack(alignment: .leading, spacing: 6) {
-                Text("settings.dashboard")
+                Text("settings.hello \(utilisateur.prenom)")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.white.opacity(0.8))
-                Text("\(ticketsViewModel.nbTotalTickets)")
+                Text(ticketsViewModel.nbTotalTickets(de: utilisateur.id))
                     .font(
                         .system(.largeTitle, design: .rounded, weight: .heavy)
                     )
                 Text(
-                    ticketsViewModel.nbTotalTickets > 1
+                    ticketsViewModel.nbTotalTickets(de: utilisateur.id) > 1
                         ? "settings.totalTickets.other" : "settings.totalTickets.one"
                 )
                 .font(.subheadline)
@@ -83,7 +83,7 @@ struct AccueilView: View {
         ZStack {
             Circle().stroke(.white.opacity(0.25), lineWidth: 10)
             
-            Circle().trim(from: 0, to: ticketsViewModel.resolution)
+            Circle().trim(from: 0, to: ticketsViewModel.resolution(de: utilisateur.id))
                 .stroke(.white,
                     style: StrokeStyle(lineWidth: 10, lineCap: .round)
                 )
@@ -98,7 +98,7 @@ struct AccueilView: View {
             }
         }
         .frame(width: 86, height: 86)
-        .animation(.easeInOut, value: ticketsViewModel.resolution)
+        .animation(.easeInOut, value: ticketsViewModel.resolution(de: utilisateur.id))
     }
 
     private var alerteCritique: some View {
@@ -140,8 +140,8 @@ struct AccueilView: View {
             LazyVGrid(columns: rows, spacing: 10) {
                 ForEach(StatutTicket.allCases) { statut in
                     StatistiqueView(
-                        nombre: ticketsViewModel.nbTickets(statut: statut),
-                        total: ticketsViewModel.nbTotalTickets,
+                        nombre: ticketsViewModel.nbTickets(statut: statut, de: utilisateur.id),
+                        total: ticketsViewModel.nbTotalTickets(de: utilisateur.id),
                         libelle: statut.libellePluriel,
                         icone: icone(pour: statut),
                         couleur: couleur(pour: statut)
