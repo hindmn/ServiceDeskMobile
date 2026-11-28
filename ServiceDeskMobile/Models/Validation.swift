@@ -22,7 +22,7 @@ extension Ticket {
         coordonneesExist || !emplacement.isEmpty
     }
     
-    var ticketValid: Bool {
+    var ticketValide: Bool {
         !titre.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && coordonneesExist
     }
 }
