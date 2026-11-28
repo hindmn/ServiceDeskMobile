@@ -18,14 +18,25 @@ struct InscriptionView: View {
     
     var body: some View {
         Form{
-            Section("settings.signup.identity"){
+            Section{
                 TextField("settings.signup.firstName", text: $prenom)
                 TextField("settings.signup.lastName", text: $nom)
+            } header: {
+                VStack(alignment: .leading, spacing: 12) {
+                    BanniereView(icone: "person.crop.circle.badge.plus",
+                                 titre: "settings.signup.title",
+                                 sousTitre: "settings.signup.tagline")
+                    Text("settings.signup.identity")
+                }
             }
+            
             Section("settings.signup.account"){
                 TextField("settings.login.email", text: $courriel)
                 SecureField("settings.login.password", text: $mdp)
-                SecureField("settings.signup.confirmPassword", text: $confirmation)
+                SecureField(
+                    "settings.signup.confirmPassword",
+                    text: $confirmation
+                )
             }
             if let erreur{
                 Section{
@@ -33,26 +44,39 @@ struct InscriptionView: View {
                         .foregroundStyle(.red)
                 }
             }
+            
             Section {
-                Button("settings.signup.button"){
+                Button {
                     nouveauCompte()
-                }.frame(maxWidth: .infinity)
+                } label: {
+                    Text("settings.signup.button")
+                        .fontWeight(.semibold)
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
             }
         }
         .navigationTitle("settings.signup.title")
+        .navigationBarTitleDisplayMode(.inline)
     }
     
     private func nouveauCompte() {
         erreur = utilisateursViewModel.validationInscription(
             prenom: prenom, nom: nom, courriel: courriel, mdp: mdp, confirm: confirmation)
         guard erreur == nil else {return }
-        let nouveau = utilisateursViewModel.nouveauCompte(prenom: prenom, nom: nom, courriel: courriel, mdp: mdp)
+        let nouveau = utilisateursViewModel.nouveauCompte(
+            prenom: prenom,
+            nom: nom,
+            courriel: courriel,
+            mdp: mdp
+        )
         userConnecteID = nouveau.id.uuidString
     }
 }
 
 #Preview {
     NavigationStack {
-       InscriptionView(utilisateursViewModel: UtilisateursViewModel())
+        InscriptionView(utilisateursViewModel: UtilisateursViewModel())
     }
 }

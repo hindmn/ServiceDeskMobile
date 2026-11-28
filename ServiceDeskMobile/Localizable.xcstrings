@@ -139,6 +139,22 @@
         }
       }
     },
+    "settings.appName" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ServiceDesk Mobile"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ServiceDesk Mobile"
+          }
+        }
+      }
+    },
     "settings.byStatus" : {
       "localizations" : {
         "en" : {
@@ -931,6 +947,22 @@
         }
       }
     },
+    "settings.login.tagline" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your requests, handled fast."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos demandes, prises en charge rapidement."
+          }
+        }
+      }
+    },
     "settings.login.title" : {
       "localizations" : {
         "en" : {
@@ -1519,6 +1551,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nom"
+          }
+        }
+      }
+    },
+    "settings.signup.tagline" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create your account in a few seconds."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Créez votre compte en quelques secondes."
           }
         }
       }

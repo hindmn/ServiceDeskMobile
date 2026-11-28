@@ -19,30 +19,51 @@ struct ConnexionView: View {
                 Section{
                     TextField("settings.login.email", text: $courriel)
                     SecureField("settings.login.password", text: $mdp)
+                } header: {
+                    BanniereView(icone: "wrench.and.screwdriver.fill",
+                                 titre: "settings.appName",
+                                 sousTitre: "settings.login.tagline")
                 }
+                
                 if affichageErreur{
                     Section{
-                        Label(Erreurs.idsInvalides.message, systemImage: "exclamationmark.circle")
-                            .foregroundStyle(.red)
+                        Label(
+                            Erreurs.idsInvalides.message,
+                            systemImage: "exclamationmark.circle"
+                        )
+                        .foregroundStyle(.red)
                     }
                 }
-                Section{
-                    Button("settings.login.button") {
+                
+                Section {
+                    Button {
                         connexion()
+                    } label: {
+                        Text("settings.login.button")
+                            .fontWeight(.semibold)
+                            .frame(maxWidth: .infinity)
                     }
-                    .frame(maxWidth: .infinity)
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.large)
                 }
+                
                 Section{
                     NavigationLink("settings.login.createAccount") {
-                        InscriptionView(utilisateursViewModel: utilisateursViewModel)
+                        InscriptionView(
+                            utilisateursViewModel: utilisateursViewModel
+                        )
                     }
                 }
             }
             .navigationTitle("settings.login.title")
+            .navigationBarTitleDisplayMode(.inline)
         }
     }
     private func connexion() {
-        if let user = utilisateursViewModel.connecter(courriel: courriel, mdp: mdp) {
+        if let user = utilisateursViewModel.connecter(
+            courriel: courriel,
+            mdp: mdp
+        ) {
             affichageErreur = false
             userConnecteID = user.id.uuidString
         }else {

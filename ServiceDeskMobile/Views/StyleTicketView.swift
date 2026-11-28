@@ -58,3 +58,31 @@ extension View {
             .shadow(color: .black.opacity(0.05), radius: 8, y: 4)
     }
 }
+
+struct BanniereView: View {
+    let icone: String
+    let titre: LocalizedStringKey
+    let sousTitre: LocalizedStringKey
+    
+    var body: some View {
+        VStack(spacing: 10){
+            Image(systemName: icone)
+                .font(.system(size: 34, weight: .bold))
+                .foregroundStyle(Color("PrimaryColor"))
+                .frame(width: 72, height: 72)
+                .background(.white, in: Circle())
+            
+            Text(titre).font(.title2.bold())
+            Text(sousTitre)
+                .font(.subheadline)
+                .multilineTextAlignment(.center)
+                .opacity(0.9)
+        }
+        .foregroundStyle(.white)
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 24)
+        .padding(.horizontal)
+        .background(Color("PrimaryColor").gradient, in: RoundedRectangle(cornerRadius: 24))
+        .padding(.bottom, 8)
+    }
+}
