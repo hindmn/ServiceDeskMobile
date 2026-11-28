@@ -79,7 +79,11 @@ final class TicketsViewModel {
             titre: ticket.titre,
             description: ticket.description,
             categorie: ticket.categorie,
-            priorite: ticket.priorite
+            priorite: ticket.priorite,
+            latitude: ticket.latitude,
+            longtitude: ticket.longtitude,
+            batiment: ticket.batiment,
+            local: ticket.local
         )
         tickets.append(nouveauTicket)
         enregistrer()
