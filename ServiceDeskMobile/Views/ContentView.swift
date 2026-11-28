@@ -10,6 +10,7 @@ import SwiftUI
 struct ContentView: View {
     let utilisateur: Utilisateur
     let ticketsViewModel: TicketsViewModel
+    let utilisateurVM: UtilisateursViewModel
     @State private var sectionSelectionne: Onglet = .accueil
     
     var body: some View {
@@ -31,9 +32,7 @@ struct ContentView: View {
                         .tag(Onglet.tickets)
                 }
                 .tag(Onglet.tickets)
-            ParametreView(
-                ticketsViewModel: ticketsViewModel, utilisateurID: utilisateur.id
-            )
+            ParametreView(utilisateur: utilisateur, utlisateurVM: utilisateurVM, ticketsViewModel: ticketsViewModel)
             .tabItem {
                 Label("settings.title", systemImage: "gearshape")
                     .labelStyle(.iconOnly)
@@ -47,6 +46,6 @@ struct ContentView: View {
 #Preview {
     ContentView(
         utilisateur: Utilisateur(prenom: "Hind", nom: "Manouzi", courriel: "test@gmail.com", motDePasse: "1234s"),
-        ticketsViewModel: TicketsViewModel()
+        ticketsViewModel: TicketsViewModel(), utilisateurVM: UtilisateursViewModel()
     )
 }

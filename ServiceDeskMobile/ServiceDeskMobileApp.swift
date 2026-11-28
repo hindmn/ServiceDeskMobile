@@ -19,7 +19,7 @@ struct ServiceDeskMobileApp: App {
         WindowGroup {
             Group {
                 if let utilisateur = utilisateursViewModel.utilisateur(wID: utilisateurConnecteeID) {
-                    ContentView(utilisateur: utilisateur, ticketsViewModel: ticketsViewModel)
+                    ContentView(utilisateur: utilisateur, ticketsViewModel: ticketsViewModel, utilisateurVM: utilisateursViewModel)
                 }else {
                     ConnexionView(utilisateursViewModel: utilisateursViewModel)
                 }

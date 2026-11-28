@@ -7,12 +7,13 @@
 import SwiftUI
 
 struct ParametreView: View {
+    let utilisateur: Utilisateur
+    let utlisateurVM: UtilisateursViewModel
     let ticketsViewModel: TicketsViewModel
     @State private var confirmation = false
     @AppStorage(Cle.modeSombre) private var modeSombre = false
     @AppStorage(Cle.langue) private var langue: Langue = .francais
     @AppStorage(Cle.utilisateurConnecteID) private var userConnecteeID = ""
-    let utilisateurID: UUID
 
     var body: some View {
         NavigationStack {
@@ -39,6 +40,11 @@ struct ParametreView: View {
                     }
                 }
                 Section("settings.account"){
+                    NavigationLink{
+                        ProfilView(utilisateurVM: utlisateurVM, utilisateur: utilisateur)
+                    } label: {
+                        Label("settings.profile.title", systemImage: "person.crop.circle")
+                    }
                     Button(role: .destructive){
                         userConnecteeID = ""
                     }label: {
@@ -53,7 +59,7 @@ struct ParametreView: View {
                 titleVisibility: .visible
             ) {
                 Button("settings.reset.button", role: .destructive) {
-                    ticketsViewModel.reinitialiser(de: utilisateurID)
+                    ticketsViewModel.reinitialiser(de: utilisateur.id)
                 }
                 Button("button.cancel", role: .cancel) {}
             } message: {
@@ -65,6 +71,6 @@ struct ParametreView: View {
 
 #Preview {
     ParametreView(
-        ticketsViewModel: TicketsViewModel(), utilisateurID: UUID()
+        utilisateur: Utilisateur(prenom: "Hind", nom: "Manouzi", courriel: "test@gmail.com", motDePasse: "1234"), utlisateurVM: UtilisateursViewModel(), ticketsViewModel: TicketsViewModel()
     )
 }
