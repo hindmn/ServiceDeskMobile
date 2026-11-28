@@ -60,13 +60,13 @@ struct AccueilView: View {
         .frame(maxWidth: .infinity)
         .background(backgroundCard)
         .clipShape(RoundedRectangle(cornerRadius: 24))
-        .shadow(color: .indigo.opacity(0.35), radius: 16, y: 8)
+        .shadow(color: Color("PrimaryColor").opacity(0.35), radius: 16, y: 8)
     }
 
     private var backgroundCard: some View {
         ZStack {
             LinearGradient(
-                colors: [.purple, .indigo, .blue],
+                colors: [Color("PrimaryColor"), .orange, .red],
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
@@ -116,7 +116,6 @@ struct AccueilView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("settings.criticalCount \(nb)")
                         .font(.headline)
-                        .foregroundStyle(.secondary)
                     Text("settings.criticalSubtitle")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
@@ -142,7 +141,9 @@ struct AccueilView: View {
                     StatistiqueView(
                         nombre: ticketsViewModel.nbTickets(statut: statut, de: utilisateur.id),
                         total: ticketsViewModel.nbTotalTickets(de: utilisateur.id),
-                        libelle: statut.libellePluriel
+                        libelle: statut.libellePluriel,
+                        icone: statut.icone,
+                        couleur: statut.couleur
                     )
                 }
             }
@@ -153,7 +154,7 @@ struct AccueilView: View {
         VStack(alignment: .leading, spacing: 12){
             Text("settings.quickAccess").font(.title3.bold())
             HStack(spacing: 14) {
-                tuileAction(titre: "settings.newTicket", icone: "plus", couleur: .blue){
+                tuileAction(titre: "settings.newTicket", icone: "plus", couleur: Color("PrimaryColor")){
                     afficherNewTicket = true
                 }
                 tuileAction(titre: "settings.allTickets", icone: "list.bullet", couleur: .blue){
