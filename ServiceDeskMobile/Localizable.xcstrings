@@ -3,6 +3,12 @@
   "strings" : {
     "%lld" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld"
+          }
+        },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
@@ -54,7 +60,7 @@
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "English"
+            "value" : "Anglais"
           }
         }
       }
@@ -64,12 +70,12 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Français"
+            "value" : "French"
           }
         },
         "fr-CA" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Français"
           }
         }
@@ -1807,6 +1813,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Demandes"
+          }
+        }
+      }
+    },
+    "settings.ticket.created" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Created"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créée le"
+          }
+        }
+      }
+    },
+    "settings.ticket.time" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heure"
           }
         }
       }

@@ -42,7 +42,7 @@ struct InformationTicketView: View {
             }
             .padding()
         }
-        .background(Color(.systemGroupedBackground))
+        .background(Color("FondColor"))
         .navigationTitle("settings.information")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -69,49 +69,84 @@ struct InformationTicketView: View {
     }
 
     private func entete(_ ticket: Ticket) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 16) {
             HStack(spacing: 12) {
                 Image(systemName: ticket.categorie.icone)
-                    .font(.title2)
-                    .foregroundStyle(.white)
-                    .frame(width: 54, height: 54)
-                    .background(
-                        Color("PrimaryColor").gradient,
-                        in: RoundedRectangle(cornerRadius: 16)
-                    )
+                    .font(.title3)
+                    .frame(width: 44, height: 44)
+                    .background(.white.opacity(0.2), in: Circle())
                 Text(ticket.categorie.libelle)
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                Spacer()
+                Text(ticket.statut.libelle)
+                    .font(.caption.weight(.bold))
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 4)
+                    .background(.white.opacity(0.2), in: Capsule())
             }
 
             Text(ticket.titre)
                 .font(.title2.bold())
 
-            HStack(spacing: 8) {
-                PastilleView(
-                    texte: Text(ticket.statut.libelle),
-                    couleur: ticket.statut.couleur
-                )
-                PastilleView(
-                    texte: Text(ticket.priorite.libelle),
-                    couleur: ticket.priorite.couleur
-                )
-            }
+            lignePointille
 
-            Label {
-                Text(
-                    ticket.dateCreation,
-                    format: .dateTime.day().month(.wide).year().hour().minute()
-                )
-            } icon: {
-                Image(systemName: "calendar")
+            HStack(alignment: .top) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("settings.ticket.created")
+                        .font(.caption).opacity(0.7)
+                    Text(
+                        ticket.dateCreation,
+                        format: .dateTime.day().month(.abbreviated)
+                    )
+                    .font(.headline)
+                }
+                Spacer()
+                VStack(spacing: 4) {
+                    Text("settings.ticket.time")
+                        .font(.caption).opacity(0.7)
+                    Text(ticket.dateCreation, format: .dateTime.hour().minute())
+                        .font(.headline)
+                }
+                Spacer()
+                VStack(alignment: .trailing, spacing: 4) {
+                    Text("settings.priorite")
+                        .font(.caption).opacity(0.7)
+                    Text(ticket.priorite.libelle)
+                        .font(.headline)
+                }
             }
-            .font(.footnote)
-            .foregroundStyle(.secondary)
         }
-        .styleCarte()
+        .foregroundStyle(.white)
+        .padding(20)
+        .background(
+            Color("PrimaryColor").gradient,
+            in: RoundedRectangle(cornerRadius: 24)
+        )
+        .shadow(color: Color("PrimaryColor").opacity(0.35), radius: 14, y: 8)
     }
 
+    private var lignePointille: some View{
+        ZStack{
+            Rectangle()
+                .stroke(
+                    .white.opacity(0.5),
+                    style: StrokeStyle(lineWidth: 1, dash: [6])
+                )
+                .frame(height: 1)
+            HStack {
+                Circle()
+                    .fill(Color("FondColor"))
+                    .frame(width: 22, height: 22)
+                    .offset(x: -31)
+                Spacer()
+                Circle()
+                    .fill(Color("FondColor"))
+                    .frame(width: 22, height: 22)
+                    .offset(x: 31)
+            }
+        }
+    }
+    
     private func carteDescription(_ ticket: Ticket) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("settings.description")

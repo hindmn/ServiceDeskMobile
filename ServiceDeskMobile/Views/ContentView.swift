@@ -12,6 +12,7 @@ struct ContentView: View {
     let ticketsViewModel: TicketsViewModel
     let utilisateurVM: UtilisateursViewModel
     @State private var sectionSelectionne: Onglet = .accueil
+    @AppStorage(Cle.langue) private var langue: Langue = .francais
     
     var body: some View {
         TabView(selection: $sectionSelectionne) {
@@ -19,20 +20,22 @@ struct ContentView: View {
                 utilisateur: utilisateur,
                 ticketsViewModel: ticketsViewModel,
                 sectionSelectionnee: $sectionSelectionne
-            )
+            ).id(langue)
             .tabItem {
                 Label("settings.home", systemImage: "house")
                     .labelStyle(.iconOnly)
             }
             .tag(Onglet.accueil)
-            TicketView(ticketsVewModel: ticketsViewModel, utilisateurID: utilisateur.id)
+            
+            TicketView(ticketsVewModel: ticketsViewModel, utilisateurID: utilisateur.id).id(langue)
                 .tabItem {
                     Label("settings.ticket", systemImage: "ticket")
                         .labelStyle(.iconOnly)
-                        .tag(Onglet.tickets)
                 }
                 .tag(Onglet.tickets)
+            
             ParametreView(utilisateur: utilisateur, utlisateurVM: utilisateurVM, ticketsViewModel: ticketsViewModel)
+                .id(langue)
             .tabItem {
                 Label("settings.title", systemImage: "gearshape")
                     .labelStyle(.iconOnly)

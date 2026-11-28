@@ -66,7 +66,7 @@ struct AccueilView: View {
     private var backgroundCard: some View {
         ZStack {
             LinearGradient(
-                colors: [Color("PrimaryColor"), .orange, .red],
+                colors: [Color("PrimaryColor"), .indigo],
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
@@ -185,7 +185,7 @@ struct AccueilView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding()
             .background(
-                Color(.secondarySystemGroupedBackground),
+                Color("FondColor"),
                 in: RoundedRectangle(cornerRadius: 18)
             )
             .shadow(color: .black.opacity(0.06), radius: 8, y: 4)

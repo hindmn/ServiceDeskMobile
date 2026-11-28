@@ -54,8 +54,8 @@ extension View {
     func styleCarte() -> some View {
         self.padding()
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20))
-            .shadow(color: .black.opacity(0.05), radius: 8, y: 4)
+            .background(Color("CarteColor"), in: RoundedRectangle(cornerRadius: 24))
+            .shadow(color: Color("PrimaryColor").opacity(0.12), radius: 12, y: 6)
     }
 }
 

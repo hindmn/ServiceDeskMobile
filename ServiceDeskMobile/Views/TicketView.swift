@@ -28,11 +28,17 @@ struct TicketView: View {
                     )
                 }
             }
-            .background(Color(.systemGroupedBackground))
+            .background(Color("FondColor"))
             .navigationTitle("settings.ticket")
-            .searchable(text: $ticketsVewModel.recherchee, prompt: "settings.search")
+            .searchable(
+                text: $ticketsVewModel.recherchee,
+                prompt: "settings.search"
+            )
             .navigationDestination(for: UUID.self) { id in
-                InformationTicketView(ticketsVewModel: ticketsVewModel, ticketID: id)
+                InformationTicketView(
+                    ticketsVewModel: ticketsVewModel,
+                    ticketID: id
+                )
             }
         }
     }
@@ -53,19 +59,22 @@ struct TicketView: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 10) {
                 HStack(spacing: 4) {
-                    Image(systemName: "circle.dashed").foregroundStyle(.secondary)
+                    Image(systemName: "circle.dashed")
+                        .foregroundStyle(.secondary)
                     statutFiltre
                 }
                 .pastilleFiltre()
 
                 HStack(spacing: 4) {
-                    Image(systemName: "exclamationmark.triangle").foregroundStyle(.secondary)
+                    Image(systemName: "exclamationmark.triangle")
+                        .foregroundStyle(.secondary)
                     prioriteFiltre
                 }
                 .pastilleFiltre()
 
                 HStack(spacing: 4) {
-                    Image(systemName: "arrow.up.arrow.down").foregroundStyle(.secondary)
+                    Image(systemName: "arrow.up.arrow.down")
+                        .foregroundStyle(.secondary)
                     trie
                 }
                 .pastilleFiltre()
@@ -85,7 +94,10 @@ struct TicketView: View {
     }
 
     private var prioriteFiltre: some View {
-        Picker("settings.priorite", selection: $ticketsVewModel.prioriteFiltre) {
+        Picker(
+            "settings.priorite",
+            selection: $ticketsVewModel.prioriteFiltre
+        ) {
             Text("settings.tous").tag(PrioriteTicket?.none)
             ForEach(PrioriteTicket.allCases) { priorite in
                 Text(priorite.libelle).tag(PrioriteTicket?.some(priorite))
@@ -102,15 +114,25 @@ struct TicketView: View {
     }
 
     private var liste: some View {
-        List {
-            if ticketsVewModel.afficherTickets(de: utilisateurID).isEmpty {
-                message
-            } else {
-                ForEach(ticketsVewModel.afficherTickets(de: utilisateurID)) { ticket in
-                    NavigationLink(value: ticket.id) {
-                        TicketsRowView(ticket: ticket)
+        ScrollView {
+            ScrollView {
+                LazyVStack(spacing: 12) {
+                    if ticketsVewModel
+                        .afficherTickets(de: utilisateurID).isEmpty {
+                        message.styleCarte()
+                    } else {
+                        ForEach(
+                            ticketsVewModel.afficherTickets(de: utilisateurID)
+                        ) { ticket in
+                            NavigationLink(value: ticket.id) {
+                                TicketsRowView(ticket: ticket)
+                                    .styleCarte()
+                            }
+                            .buttonStyle(.plain)
+                        }
                     }
                 }
+                .padding()
             }
         }
     }
@@ -122,8 +144,8 @@ struct TicketView: View {
                 .foregroundStyle(.secondary)
             Text(ticketsVewModel.demandeUtilisateur(utilisateurID).isEmpty
                  ? "settings.empty" : "settings.noResult")
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
+            .foregroundStyle(.secondary)
+            .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 15)
@@ -135,7 +157,7 @@ private extension View {
     func pastilleFiltre() -> some View {
         self
             .padding(.leading, 12)
-            .background(Color(.secondarySystemGroupedBackground), in: Capsule())
+            .background(Color("CarteColor"), in: Capsule())
     }
 }
 
