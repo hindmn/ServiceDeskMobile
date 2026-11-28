@@ -12,35 +12,28 @@ final class TicketsViewModel {
     private(set) var tickets: [Ticket] = []
     private let store = JSONStore(nomFichier: "tickets.json")
 
-    var nbTotalTickets: Int {
-        tickets.count
+    func nbTotalTickets(de utilisateurID: UUID) -> Int {
+        demandeUtilisateur(utilisateurID).count
     }
 
     init() {
-        chargerTickets()
+        tickets = store.charger([Ticket].self) ?? []
     }
-
-    private func chargerTickets() {
-        if let ticketsEnregistres = store.charger([Ticket].self) {
-            tickets = ticketsEnregistres
-        } else {
-            tickets = DonneesDemo.tickets()
-            enregistrer()
-        }
-    }
+    
     private func enregistrer() {
         store.sauvegarder(tickets)
     }
-    func nbTickets(statut: StatutTicket) -> Int {
-        tickets.filter { $0.statut == statut }.count
+    func nbTickets(statut: StatutTicket, de utilisateurID: UUID) -> Int {
+        demandeUtilisateur(utilisateurID).filter { $0.statut == statut }.count
     }
 
     var recherchee = ""
     var statutFiltre: StatutTicket? = nil
     var prioriteFiltre: PrioriteTicket? = nil
     var ordreTri: OrdreTri = .plusRecent
-    var afficherTickets: [Ticket] {
-        let results = tickets.filter { ticket in
+    
+    func afficherTickets(de utilisateurID: UUID) -> [Ticket] {
+        let results = demandeUtilisateur(utilisateurID).filter { ticket in
             rechercheTrouvee(ticket) && filtrer(ticket)
         }
         return trie(results)
@@ -76,9 +69,13 @@ final class TicketsViewModel {
     func ticket(withId id: UUID) -> Ticket? {
         tickets.first { $0.id == id }
     }
-    func ajouterTicket(_ ticket: Ticket) {
+    func demandeUtilisateur(_ utilisateurID: UUID) -> [Ticket] {
+        tickets.filter{$0.proprietaireID == utilisateurID}
+    }
+    func ajouterTicket(_ ticket: Ticket, de utilisateurID: UUID) {
         guard ticket.ticketValide else { return }
         let nouveauTicket = Ticket(
+            proprietaireID: utilisateurID,
             titre: ticket.titre,
             description: ticket.description,
             categorie: ticket.categorie,
@@ -99,16 +96,18 @@ final class TicketsViewModel {
         tickets.removeAll { $0.id == id }
         enregistrer()
     }
-    func reinitialiser() {
-        tickets = DonneesDemo.tickets()
+    func reinitialiser(de utilisateurID: UUID) {
+        tickets.removeAll{$0.proprietaireID == utilisateurID}
+        tickets.append(contentsOf: DonneesDemo.tickets(proprietaire: utilisateurID))
         enregistrer()
     }
-    var resolution: Double{
-        guard nbTotalTickets > 0 else{ return 0}
-        let ticketTraite = nbTickets(statut: .resolu) + nbTickets(statut: .ferme)
-        return Double(ticketTraite) / Double(nbTotalTickets)
+    func resolution(de utilisateurID: UUID) -> Double{
+        let total = nbTotalTickets(de: utilisateurID)
+        guard total > 0 else{ return 0}
+        let ticketTraite = nbTickets(statut: .resolu, de: utilisateurID) + nbTickets(statut: .ferme, de: utilisateurID)
+        return Double(ticketTraite) / Double(total)
     }
-    var nbTicketsCritique: Int{
-        tickets.filter{ $0.priorite == .critique}.count
+    func nbTicketsCritique(de utilisateurID: UUID) -> Int{
+        demandeUtilisateur(utilisateurID).filter{ $0.priorite == .critique}.count
     }
 }

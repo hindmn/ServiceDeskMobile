@@ -11,6 +11,7 @@ import SwiftUI
 /// Demande de support informatique.
 struct Ticket: Identifiable, Codable, Hashable {
     let id: UUID
+    let proprietaireID: UUID
     var titre: String
     var description: String
     var categorie: CategorieTicket
@@ -20,6 +21,7 @@ struct Ticket: Identifiable, Codable, Hashable {
 
     init(
         id: UUID = UUID(),
+        proprietaireID: UUID,
         titre: String,
         description: String,
         categorie: CategorieTicket,
@@ -28,6 +30,7 @@ struct Ticket: Identifiable, Codable, Hashable {
         dateCreation: Date = Date()
     ) {
         self.id = id
+        self.proprietaireID = proprietaireID
         self.titre = titre
         self.description = description
         self.categorie = categorie

@@ -10,6 +10,7 @@ struct AccueilView: View {
     let ticketsViewModel: TicketsViewModel
     @Binding var sectionSelectionnee: Onglet
     @State private var afficherNewTicket = false
+    let utilisateur: Utilisateur
 
     private let rows = [GridItem(.adaptive(minimum: 140), spacing: 14)]
 
