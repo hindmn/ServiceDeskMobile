@@ -5,6 +5,7 @@
 //  Created by Hind Manouzi (Étudiant) on 2026-10-17.
 //
 import SwiftUI
+import MapKit
 
 struct InformationTicketView: View {
     let ticketsVewModel: TicketsViewModel
@@ -130,7 +131,7 @@ struct InformationTicketView: View {
             Text("settings.location")
                 .font(.headline)
 
-            if let latitude = ticket.latitude, let longitude = ticket.longtitude
+            if let latitude = ticket.latitude, let longitude = ticket.longitude
             {
                 Map(position: $camera) {
                     Marker(

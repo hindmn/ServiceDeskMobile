@@ -19,7 +19,7 @@ struct Ticket: Identifiable, Codable, Hashable {
     var statut: StatutTicket
     let dateCreation: Date
     var latitude: Double?
-    var longtitude: Double?
+    var longitude: Double?
     var batiment: String
     var local: String
 
@@ -46,7 +46,7 @@ struct Ticket: Identifiable, Codable, Hashable {
         self.statut = statut
         self.dateCreation = dateCreation
         self.latitude = latitude
-        self.longtitude = longtitude
+        self.longitude = longtitude
         self.batiment = batiment
         self.local = local
     }

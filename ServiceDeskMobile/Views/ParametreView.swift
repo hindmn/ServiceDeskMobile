@@ -21,7 +21,7 @@ struct ParametreView: View {
                 Section("settings.appearance") {
                     Toggle(isOn: $modeSombre) {
                         Label("settings.darkMode", systemImage: "moon.fill")
-                    }.tint(.purple)
+                    }
                 }
                 Section("settings.language") {
                     Picker(selection: $langue){

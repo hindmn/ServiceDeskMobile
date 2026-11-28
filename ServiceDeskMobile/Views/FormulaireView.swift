@@ -5,7 +5,6 @@
 //  Created by Hind Manouzi (Étudiant) on 2026-10-17.
 //
 import SwiftUI
-internal import _LocationEssentials
 
 struct FormulaireView: View {
     @Environment(\.dismiss) private var dismiss
@@ -44,7 +43,7 @@ struct FormulaireView: View {
         if utiliserPosition, let position = localisation.position {
             return position.coordinate.longitude
         }
-        return ticket?.longtitude
+        return ticket?.longitude
     }
 
     private var ticketEntree: Ticket {
@@ -63,7 +62,7 @@ struct FormulaireView: View {
         resultat.categorie = categorie
         resultat.priorite = priorite
         resultat.latitude = latitudeChoisie
-        resultat.longtitude = longitudeChoisie
+        resultat.longitude = longitudeChoisie
         resultat.batiment = batiment
         resultat.local = local
         return resultat

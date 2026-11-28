@@ -81,7 +81,7 @@ final class TicketsViewModel {
             categorie: ticket.categorie,
             priorite: ticket.priorite,
             latitude: ticket.latitude,
-            longtitude: ticket.longtitude,
+            longtitude: ticket.longitude,
             batiment: ticket.batiment,
             local: ticket.local
         )

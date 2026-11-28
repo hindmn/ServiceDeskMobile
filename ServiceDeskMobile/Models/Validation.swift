@@ -7,7 +7,22 @@
 import SwiftUI
 
 extension Ticket {
-    var ticketValide: Bool {
-        !titre.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    var coordonneesExist: Bool {
+        latitude != nil && longitude != nil
+    }
+    
+    var emplacement: String {
+        [batiment, local]
+            .map{$0.trimmingCharacters(in: .whitespacesAndNewlines)}
+            .filter{ !$0.isEmpty}
+            .joined(separator: " . ")
+    }
+    
+    var localisationExist: Bool{
+        coordonneesExist || !emplacement.isEmpty
+    }
+    
+    var ticketValid: Bool {
+        !titre.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && coordonneesExist
     }
 }

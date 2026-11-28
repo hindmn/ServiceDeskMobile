@@ -259,7 +259,7 @@
 				DEVELOPMENT_TEAM = 3TS6428YRZ;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Votre position est enregistrée avec votre demande ";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Votre position est enregistrée avec votre demande pour que le technicien sache où intervenir.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -293,7 +293,7 @@
 				DEVELOPMENT_TEAM = 3TS6428YRZ;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Votre position est enregistrée avec votre demande ";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Votre position est enregistrée avec votre demande pour que le technicien sache où intervenir.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

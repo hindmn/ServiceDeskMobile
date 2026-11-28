@@ -142,32 +142,13 @@ struct AccueilView: View {
                     StatistiqueView(
                         nombre: ticketsViewModel.nbTickets(statut: statut, de: utilisateur.id),
                         total: ticketsViewModel.nbTotalTickets(de: utilisateur.id),
-                        libelle: statut.libellePluriel,
-                        icone: icone(pour: statut),
-                        couleur: couleur(pour: statut)
+                        libelle: statut.libellePluriel
                     )
                 }
             }
         }
     }
 
-    private func icone(pour statut: StatutTicket) -> String {
-        switch statut {
-        case .nouveau: return "sparkles"
-        case .enCours: return "hammer.fill"
-        case .resolu: return "checkmark.circle.fill"
-        case .ferme: return "lock.fill"
-        }
-    }
-
-    private func couleur(pour statut: StatutTicket) -> Color {
-        switch statut {
-        case .nouveau: return .blue
-        case .enCours: return .orange
-        case .resolu: return .green
-        case .ferme: return .gray
-        }
-    }
     private var param: some View {
         VStack(alignment: .leading, spacing: 12){
             Text("settings.quickAccess").font(.title3.bold())
