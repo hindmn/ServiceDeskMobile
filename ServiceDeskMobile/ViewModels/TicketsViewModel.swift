@@ -39,6 +39,10 @@ final class TicketsViewModel {
         return trie(results)
     }
 
+    func ticketsCarte(de utilisateurID: UUID) -> [Ticket] {
+        afficherTickets(de: utilisateurID).filter {$0.coordonneesExist}
+    }
+    
     private func rechercheTrouvee(_ ticket: Ticket) -> Bool {
         let texte = recherchee.trimmingCharacters(in: .whitespaces)
         guard !texte.isEmpty else { return true }

@@ -286,6 +286,9 @@
     "settings.classification" : {
 
     },
+    "settings.close" : {
+
+    },
     "settings.createdAt" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -988,6 +991,21 @@
           }
         }
       }
+    },
+    "settings.map.empty" : {
+
+    },
+    "settings.map.seeDetail" : {
+
+    },
+    "settings.mode" : {
+
+    },
+    "settings.mode.list" : {
+
+    },
+    "settings.mode.map" : {
+
     },
     "settings.modifier" : {
       "localizations" : {
@@ -1710,6 +1728,7 @@
       }
     },
     "settings.ticketsSection" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {

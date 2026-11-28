@@ -23,6 +23,6 @@ extension Ticket {
     }
     
     var ticketValide: Bool {
-        !titre.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && coordonneesExist
+        !titre.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && localisationExist
     }
 }
